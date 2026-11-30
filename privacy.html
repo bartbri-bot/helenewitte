@@ -96,6 +96,17 @@
     var base = 'https://abacus.jasoncameron.dev/hit/helenewitte/';
     fetch(base + 'gesamt', { mode: 'cors' });
     fetch(base + p, { mode: 'cors' });
+    // Downloads mitzaehlen: Klick auf PDF oder Bild, Schluessel "dl-<dateiname>"
+    document.addEventListener('click', function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+      if (!a) return;
+      var h = a.getAttribute('href') || '';
+      if (!/\.(pdf|png|jpe?g)(\?|$)/i.test(h)) return;
+      var n = h.split('/').pop().split('?')[0].replace(/\.(pdf|png|jpe?g)$/i, '');
+      n = n.replace(/[^a-z0-9]+/gi, '-').replace(/^-+|-+$/g, '').toLowerCase();
+      if (!n) return;
+      try { fetch(base + 'dl-' + n, { mode: 'cors', keepalive: true }); } catch (e) {}
+    }, true);
   } catch (e) {}
 })();
 </script>

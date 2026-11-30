@@ -57,8 +57,9 @@
        Werbeblocker — die Seite funktioniert auch dann vollständig.</p>
     <p>Zusätzlich läuft ein zweiter, sehr einfacher Zähler über den Dienst <strong>Abacus</strong>
        (<a href="https://abacus.jasoncameron.dev">abacus.jasoncameron.dev</a>, USA). Dieser Zähler
-       speichert ausschließlich eine fortlaufende Zahl je Seite — keinen Browser, kein Land,
-       keinen Zeitpunkt und keine IP-Adresse. Aus ihm lese ich nur die Gesamtzahl der Aufrufe ab.
+       speichert ausschließlich eine fortlaufende Zahl je Seite und je heruntergeladener Datei —
+       keinen Browser, kein Land, keinen Zeitpunkt und keine IP-Adresse. Aus ihm lese ich nur die
+       Gesamtzahl der Aufrufe und Downloads ab.
        Rechtsgrundlage ist dieselbe (Art. 6 Abs. 1 Buchst. f DSGVO); auch ihn können Sie durch
        Abschalten von JavaScript oder mit einem Werbeblocker verhindern.</p>
   </section>
@@ -121,6 +122,17 @@
     var base = 'https://abacus.jasoncameron.dev/hit/helenewitte/';
     fetch(base + 'gesamt', { mode: 'cors' });
     fetch(base + p, { mode: 'cors' });
+    // Downloads mitzaehlen: Klick auf PDF oder Bild, Schluessel "dl-<dateiname>"
+    document.addEventListener('click', function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+      if (!a) return;
+      var h = a.getAttribute('href') || '';
+      if (!/\.(pdf|png|jpe?g)(\?|$)/i.test(h)) return;
+      var n = h.split('/').pop().split('?')[0].replace(/\.(pdf|png|jpe?g)$/i, '');
+      n = n.replace(/[^a-z0-9]+/gi, '-').replace(/^-+|-+$/g, '').toLowerCase();
+      if (!n) return;
+      try { fetch(base + 'dl-' + n, { mode: 'cors', keepalive: true }); } catch (e) {}
+    }, true);
   } catch (e) {}
 })();
 </script>
