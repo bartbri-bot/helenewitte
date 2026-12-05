@@ -56,10 +56,10 @@ a {
 header {
   background: var(--gruen);
   color: var(--creme);
-  padding: 48px 0 42px;
+  padding: 32px 0 30px;
 }
 .marke {
-  font-size: 46px;
+  font-size: 40px;
   font-weight: 700;
   margin: 0;
   color: var(--creme);
@@ -82,23 +82,23 @@ main.uebersicht, main.seite { padding-top: 56px; }
 .inhalt { list-style: none; margin: 0; padding: 0; }
 .zeile {
   display: grid;
-  grid-template-columns: 140px minmax(0, 1fr);
-  gap: 30px;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 34px;
   align-items: start;
-  padding: 28px 0;
+  padding: 32px 0;
   border-top: 1px solid var(--linie);
 }
 .zeile:last-child { border-bottom: 1px solid var(--linie); }
 .cover-klein {
   display: block;
   width: 100%;
-  max-width: 140px;
+  max-width: 200px;
   height: auto;
   border: 1px solid var(--linie);
   border-radius: 8px;
   box-shadow: 0 12px 22px -16px rgba(31, 77, 43, .5);
 }
-.zeile h2 { font-size: 25px; margin: 0 0 6px; }
+.zeile h2 { font-size: 27px; margin: 0 0 8px; }
 .zeile h2 a { color: var(--gruen); text-decoration: none; }
 .zeile h2 a:hover { text-decoration: underline; }
 .zeile .kurz { font-size: 17px; color: var(--leiser); margin: 0 0 10px; max-width: 56ch; }
@@ -235,8 +235,8 @@ footer {
 }
 
 /* Die Figuren aus den Büchern */
-.kopfreihe { display: grid; grid-template-columns: minmax(0, 1fr) 140px; align-items: center; gap: 26px; }
-.roboter { display: block; width: 140px; height: auto; }
+.kopfreihe { display: grid; grid-template-columns: minmax(0, 1fr) 118px; align-items: center; gap: 26px; }
+.roboter { display: block; width: 118px; height: auto; }
 @keyframes schweben { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
 @media (prefers-reduced-motion: no-preference) {
   .roboter { animation: schweben 4.6s ease-in-out infinite; }
@@ -294,8 +294,8 @@ footer {
   .unter { font-size: 17px; }
   main.uebersicht, main.seite { padding-top: 36px; }
   .ueberschrift { font-size: 26px; }
-  .zeile { grid-template-columns: 96px minmax(0, 1fr); gap: 18px; padding: 22px 0; }
-  .cover-klein { max-width: 96px; }
+  .zeile { grid-template-columns: 112px minmax(0, 1fr); gap: 18px; padding: 24px 0; }
+  .cover-klein { max-width: 112px; }
   .zeile h2 { font-size: 22px; }
   .zeile .kurz { font-size: 16.5px; }
   .einleitung { font-size: 19px; margin-bottom: 34px; }
