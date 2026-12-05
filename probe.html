@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probe — Figuren auf der Seite</title>
+<style>
+  @font-face { font-family:"Andika"; src:url("Andika-Regular.ttf"); font-weight:400; }
+  @font-face { font-family:"Andika"; src:url("Andika-Bold.ttf"); font-weight:700; }
+  :root { --creme:#fffdf5; --gruen:#1f4d2b; --tinte:#33413a; --leiser:#4d5b53; --linie:#e3d9c2; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--creme); color:var(--tinte); font-family:"Andika",Verdana,sans-serif; font-size:19px; line-height:1.6; }
+  header { background:var(--gruen); color:var(--creme); padding:34px 0 30px; }
+  .innen { max-width:880px; margin:0 auto; padding:0 24px; }
+  .kopf { display:grid; grid-template-columns:1fr 150px; align-items:center; gap:24px; }
+  .marke { font-size:44px; font-weight:700; margin:0; color:var(--creme); letter-spacing:-.02em; line-height:1.05; }
+  .unter { margin:10px 0 0; font-size:18px; opacity:.9; max-width:44ch; }
+  .roboter { width:150px; height:auto; display:block; }
+  main { padding:44px 24px 60px; max-width:880px; margin:0 auto; }
+  h2 { color:var(--gruen); font-size:26px; margin:0 0 10px; }
+  p { max-width:62ch; }
+  .reihe { display:flex; gap:44px; align-items:flex-end; margin:18px 0 34px; }
+  .tier { text-align:center; }
+  .tier img { display:block; height:130px; width:auto; }
+  .tier figcaption { font-size:16px; color:var(--leiser); margin-top:8px; }
+  /* Bewegung */
+  @keyframes schweben { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-9px) } }
+  @keyframes atmen { 0%,100% { transform:scale(1) } 50% { transform:scale(1.018) } }
+  @media (prefers-reduced-motion: no-preference) {
+    .roboter { animation: schweben 4.6s ease-in-out infinite; }
+    .katze { animation: atmen 5.4s ease-in-out infinite; transform-origin:bottom center; }
+    .maus  { animation: atmen 6.1s ease-in-out infinite; transform-origin:bottom center; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="innen kopf">
+    <div>
+      <h1 class="marke">Helene Witte</h1>
+      <p class="unter">Geschichten für die Zukunft — in einer Welt, wo Roboter dazugehören.</p>
+    </div>
+    <img class="roboter" src="figur/roboter.png" alt="Der Roboter aus den Büchern">
+  </div>
+</header>
+
+<main>
+  <h2>So stünde der Roboter im Kopf jeder Seite</h2>
+  <p>Das ist keine neue Figur: Es ist die Vorlage aus dem Ordner FIGUREN, die du am
+     3. Dezember für alle Bücher festgelegt hast. Er schwebt ganz langsam auf und ab,
+     sonst bewegt er sich nicht.</p>
+
+  <h2>Katze und Maus</h2>
+  <div class="reihe">
+    <figure class="tier">
+      <img class="katze" src="figur/katze.png" alt="Die Katze aus den Büchern">
+      <figcaption>Katze (sitzt, atmet leicht)</figcaption>
+    </figure>
+    <figure class="tier">
+      <img class="maus" src="figur/maus.png" alt="Die Maus aus den Büchern">
+      <figcaption>Maus (im Profil)</figcaption>
+    </figure>
+  </div>
+</main>
+
+</body>
+</html>

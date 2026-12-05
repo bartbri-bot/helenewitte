@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probe — bewegte Figuren</title>
+<style>
+  @font-face { font-family:"Andika"; src:url("Andika-Regular.ttf"); font-weight:400; }
+  @font-face { font-family:"Andika"; src:url("Andika-Bold.ttf"); font-weight:700; }
+  :root { --creme:#fffdf5; --gruen:#1f4d2b; --tinte:#33413a; --leiser:#4d5b53; --linie:#e3d9c2; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--creme); color:var(--tinte); font-family:"Andika",Verdana,sans-serif; font-size:19px; line-height:1.6; }
+  .innen { max-width:880px; margin:0 auto; padding:0 24px; }
+  header { background:var(--gruen); color:var(--creme); padding:30px 0 26px; }
+  .kopf { display:grid; grid-template-columns:1fr 130px; align-items:center; gap:24px; }
+  .marke { font-size:42px; font-weight:700; margin:0; color:var(--creme); letter-spacing:-.02em; line-height:1.05; }
+  .unter { margin:8px 0 0; font-size:18px; opacity:.9; max-width:44ch; }
+  .roboter { width:130px; height:auto; display:block; }
+  main { padding:36px 0 50px; }
+  h1 { color:var(--gruen); font-size:27px; margin:0 0 8px; }
+  p { max-width:62ch; margin:0 0 22px; }
+  .reihe { display:flex; gap:56px; align-items:flex-end; }
+  figure { margin:0; }
+  figure img { display:block; }
+  figcaption { font-size:16px; color:var(--leiser); margin-top:6px; }
+  .katze { height:230px; width:auto; }
+  .maus { height:120px; width:auto; }
+  @keyframes schweben { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-8px) } }
+  @media (prefers-reduced-motion: no-preference) { .roboter { animation: schweben 4.6s ease-in-out infinite; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="innen kopf">
+    <div>
+      <p class="marke">Helene Witte</p>
+      <p class="unter">Geschichten für die Zukunft — in einer Welt, wo Roboter dazugehören.</p>
+    </div>
+    <img class="roboter" src="figur/roboter.png" alt="Der Roboter aus den Büchern">
+  </div>
+</header>
+
+<main>
+  <div class="innen">
+    <h1>Jetzt mit bewegtem Schwanz, Kopf und Ohren</h1>
+    <p>Die Katze und die Maus sind dieselben Zeichnungen wie in deinem Figuren-Ordner —
+       nur in ihre Teile zerlegt. Der Schwanz schwingt, der Kopf dreht sich leicht,
+       und ab und zu zuckt ein Ohr.</p>
+
+    <div class="reihe">
+      <figure>
+        <img class="katze" src="figur/katze.svg" alt="Die Katze aus den Büchern">
+        <figcaption>Katze: Schwanz, Kopf, Ohren</figcaption>
+      </figure>
+      <figure>
+        <img class="maus" src="figur/maus.svg" alt="Die Maus aus den Büchern">
+        <figcaption>Maus: Schwanz, Kopf, Ohren</figcaption>
+      </figure>
+    </div>
+  </div>
+</main>
+
+</body>
+</html>
