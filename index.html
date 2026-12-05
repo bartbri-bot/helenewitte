@@ -150,17 +150,23 @@
 </script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-  var els = document.querySelectorAll('[data-reveal]');
-  if (!('IntersectionObserver' in window)) {
-    els.forEach(function (e) { e.classList.add('sichtbar'); });
-    return;
+  // Faellt irgendetwas aus, wird das Ausblenden wieder abgeschaltet:
+  // dann ist die Seite einfach ohne Bewegung, aber alles sichtbar.
+  try {
+    var els = document.querySelectorAll('[data-reveal]');
+    if (!('IntersectionObserver' in window) || !els.length) {
+      document.documentElement.classList.remove('js');
+      return;
+    }
+    var io = new IntersectionObserver(function (liste) {
+      liste.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('sichtbar'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
+    els.forEach(function (e) { io.observe(e); });
+  } catch (err) {
+    document.documentElement.classList.remove('js');
   }
-  var io = new IntersectionObserver(function (liste) {
-    liste.forEach(function (e) {
-      if (e.isIntersecting) { e.target.classList.add('sichtbar'); io.unobserve(e.target); }
-    });
-  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
-  els.forEach(function (e) { io.observe(e); });
 });
 </script>
 </body>
