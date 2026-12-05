@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="80 20 560 815" width="400" height="595" role="img" aria-label="Die Katze aus den Büchern">
+<title>Katze</title>
+<style>
+  #schwanz { transform-box: fill-box; transform-origin: 100% 100%; }
+  #kopf    { transform-box: fill-box; transform-origin: 50% 94%; }
+  .ohr     { transform-box: fill-box; transform-origin: 50% 100%; }
+  @keyframes schwanzschwung { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(8deg); } }
+  @keyframes kopfdreh      { 0%, 100% { transform: rotate(-2.2deg); } 50% { transform: rotate(2.4deg); } }
+  @keyframes ohrzuck       { 0%, 84%, 100% { transform: rotate(0deg); } 89% { transform: rotate(-8deg); } 94% { transform: rotate(3deg); } }
+  @media (prefers-reduced-motion: no-preference) {
+    #schwanz { animation: schwanzschwung 3.6s ease-in-out infinite; }
+    #kopf    { animation: kopfdreh 6.5s ease-in-out infinite; }
+    .ohr     { animation: ohrzuck 7.2s ease-in-out infinite; }
+    #ohr-r   { animation-delay: .35s; }
+  }
+</style>
+<g transform="translate(430,430) scale(2.6)">
+  <g id="schwanz">
+    <path d="M-56 106 Q-118 114 -124 74 Q-128 38 -98 28" fill="none" stroke="#c9a06a" stroke-width="22" stroke-linecap="round"/>
+  </g>
+  <g id="koerper">
+    <path d="M0 -30 Q52 -30 62 34 Q70 96 44 124 Q0 146 -44 124 Q-70 96 -62 34 Q-52 -30 0 -30 Z" fill="#c9a06a" stroke="#3b2a22" stroke-width="5"/>
+    <path d="M-39 10 Q0 -2 39 10" fill="none" stroke="#a87a44" stroke-width="7" stroke-linecap="round"/>
+    <path d="M-39 40 Q0 28 39 40" fill="none" stroke="#a87a44" stroke-width="7" stroke-linecap="round"/>
+    <path d="M-39 70 Q0 58 39 70" fill="none" stroke="#a87a44" stroke-width="7" stroke-linecap="round"/>
+    <ellipse cx="0" cy="88" rx="32" ry="42" fill="#f2ddc0" opacity=".6"/>
+    <ellipse cx="-30" cy="134" rx="24" ry="13" fill="#f2ddc0" stroke="#3b2a22" stroke-width="4.4"/>
+    <ellipse cx="30" cy="134" rx="24" ry="13" fill="#f2ddc0" stroke="#3b2a22" stroke-width="4.4"/>
+  </g>
+  <g id="kopf">
+    <circle cx="0" cy="-60" r="52" fill="#c9a06a" stroke="#3b2a22" stroke-width="5"/>
+    <g id="ohr-l" class="ohr">
+      <path d="M-54 -97 Q-53 -139 -28 -151 Q-3 -139 -2 -97 Q-28 -109 -54 -97 Z" fill="#c9a06a" stroke="#3b2a22" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M-42 -103 Q-41 -127 -28 -135 Q-15 -127 -14 -103 Z" fill="#f0a68c"/>
+    </g>
+    <g id="ohr-r" class="ohr">
+      <path d="M6 -97 Q7 -139 32 -151 Q57 -139 58 -97 Q32 -109 6 -97 Z" fill="#c9a06a" stroke="#3b2a22" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M18 -103 Q19 -127 32 -135 Q45 -127 46 -103 Z" fill="#f0a68c"/>
+    </g>
+    <ellipse cx="-19.76" cy="-63.12" rx="10" ry="12" fill="#2f7f57" stroke="#3b2a22" stroke-width="3.4"/>
+    <ellipse cx="-19.76" cy="-63.12" rx="3" ry="10" fill="#1c1917"/>
+    <ellipse cx="19.76" cy="-63.12" rx="10" ry="12" fill="#2f7f57" stroke="#3b2a22" stroke-width="3.4"/>
+    <ellipse cx="19.76" cy="-63.12" rx="3" ry="10" fill="#1c1917"/>
+    <path d="M-9 -43.36 L9 -43.36 L0 -34.0 Z" fill="#f0a68c" stroke="#3b2a22" stroke-width="3.4"/>
+    <path d="M0 -34.0 Q-12 -19.44 -22 -28.8" fill="none" stroke="#3b2a22" stroke-width="3.4"/>
+    <path d="M0 -34.0 Q12 -19.44 22 -28.8" fill="none" stroke="#3b2a22" stroke-width="3.4"/>
+    <path d="M-32 -42.16 L-66 -50" fill="none" stroke="#3b2a22" stroke-width="3" stroke-linecap="round"/>
+    <path d="M-32 -32.16 L-72 -32" fill="none" stroke="#3b2a22" stroke-width="3" stroke-linecap="round"/>
+    <path d="M-32 -22.16 L-64 -14" fill="none" stroke="#3b2a22" stroke-width="3" stroke-linecap="round"/>
+    <path d="M32 -42.16 L66 -50" fill="none" stroke="#3b2a22" stroke-width="3" stroke-linecap="round"/>
+    <path d="M32 -32.16 L72 -32" fill="none" stroke="#3b2a22" stroke-width="3" stroke-linecap="round"/>
+    <path d="M32 -22.16 L64 -14" fill="none" stroke="#3b2a22" stroke-width="3" stroke-linecap="round"/>
+    <path d="M-40 -104 Q0 -122 40 -104" fill="none" stroke="#a87a44" stroke-width="7" stroke-linecap="round"/>
+  </g>
+</g>
+</svg>

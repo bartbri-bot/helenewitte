@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-105 255 865 350" width="430" height="180" role="img" aria-label="Die Maus aus den Büchern">
+<title>Maus</title>
+<style>
+  #schwanz { transform-box: fill-box; transform-origin: 100% 100%; }
+  #kopf    { transform-box: fill-box; transform-origin: 10% 90%; }
+  #ohren   { transform-box: fill-box; transform-origin: 50% 100%; }
+  @keyframes schwanzwippe { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(10deg); } }
+  @keyframes kopfnicken  { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3.5deg); } }
+  @keyframes ohrenspitz  { 0%, 88%, 100% { transform: rotate(0deg); } 93% { transform: rotate(-6deg); } }
+  @media (prefers-reduced-motion: no-preference) {
+    #schwanz { animation: schwanzwippe 2.6s ease-in-out infinite; }
+    #kopf    { animation: kopfnicken 5.2s ease-in-out infinite; }
+    #ohren   { animation: ohrenspitz 6.4s ease-in-out infinite; }
+  }
+</style>
+<g transform="translate(420,470) scale(6.2)" stroke="#20181a" stroke-width="4" stroke-linecap="round">
+  <g id="schwanz">
+    <path d="M-34 -10 q-40 -6 -46 -26 q-3 -12 10 -12" fill="none" stroke="#c8a7a0" stroke-width="5"/>
+  </g>
+  <g id="koerper">
+    <ellipse cx="0" cy="-9" rx="30" ry="17" fill="#9a908a"/>
+    <path d="M-14 6 l0 10" stroke-width="4"/>
+    <path d="M-4 6 l0 10" stroke-width="4"/>
+    <path d="M10 6 l0 10" stroke-width="4"/>
+    <path d="M20 6 l0 10" stroke-width="4"/>
+  </g>
+  <g id="kopf">
+    <ellipse cx="26" cy="-10" rx="17" ry="14" fill="#a89e98"/>
+    <g id="ohren">
+      <circle cx="20" cy="-24" r="8" fill="#b8aca6" stroke-width="3"/>
+      <circle cx="33" cy="-24" r="8" fill="#b8aca6" stroke-width="3"/>
+    </g>
+    <circle cx="33" cy="-12" r="3" fill="#20181a" stroke="none"/>
+    <circle cx="43" cy="-7" r="3.5" fill="#e0a0a0" stroke="none"/>
+  </g>
+</g>
+</svg>

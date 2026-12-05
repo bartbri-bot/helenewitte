@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geschichten eines Roboters — Helene Witte</title>
+<meta name="description" content="Geschichten eines Roboters: Bilderbuch von Helene Witte, zum Vorlesen und Ausmalen, ab 5 Jahren.">
+<link rel="stylesheet" href="../../stil.css">
+<script>document.documentElement.className += ' js';</script>
+</head>
+<body>
+
+<header>
+  <div class="innen kopfreihe">
+    <div>
+      <h1 class="marke">Helene Witte</h1>
+      <p class="unter">Geschichten für die Zukunft — in einer Welt, wo Roboter dazugehören.</p>
+    </div>
+    <img class="roboter" src="../../figur/roboter.png" alt="">
+  </div>
+</header>
+
+<main class="innen seite">
+  <p class="zurueck"><a href="../../">← Alle Bücher</a></p>
+
+  <div class="seitenkopf" data-reveal>
+    <figure class="cover-rahmen">
+      <img class="cover" src="../../cover/sammelband-de.jpg" alt="Geschichten eines Roboters — Sammelband-Cover">
+    </figure>
+    <div class="text">
+      <h2 class="buchtitel">Geschichten eines Roboters</h2>
+      <p class="band">Sammelband · alle vier Bände in einem Buch · zum Vorlesen und Ausmalen · ab 5&nbsp;Jahren</p>
+      <p>Vier Geschichten, ein Roboter: alle vier Bände in einem Buch. Band 1 im Kindergarten, Band 2 in der Zukunftsschule mit Schullied und Lernkuben, Band 3 zu Hause in der Familie, Band 4 an einem Besuchstag im Seniorenheim.</p>
+      <p>Der Roboter ist kein Mensch, sondern ein Arbeitsgerät. Er wird nie bestaunt, er gehört einfach dazu. Erzählt wird aus der Sicht der Kinder, in kurzen Sätzen, mit einem Bild auf jeder Seite und derselben Szene zum Ausmalen darunter.</p>
+      <p class="leise">140 Seiten · mit den Bildern zum Ausmalen und den Zusatzseiten aus allen vier Bänden.</p>
+      <div class="knopf-liste">
+        <a class="knopf" href="https://www.amazon.de/dp/B0HP882VCR">Bei Amazon ansehen</a>
+        <a class="leise-link" href="https://www.amazon.de/dp/B0HP7ZKFWW">English edition: Stories of a Robot — All four books</a>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="innen">
+    <a href="../../impressum.html">Impressum</a> ·
+    <a href="../../datenschutz.html">Datenschutz</a> ·
+    <span>© 2026 Helene Witte</span>
+  </div>
+</footer>
+
+<script data-goatcounter="https://bartbri.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script>
+(function () {
+  try {
+    var p = location.pathname.replace(/[^a-z0-9]+/gi, '-').replace(/^-+|-+$/g, '');
+    if (!p) p = 'start';
+    var base = 'https://abacus.jasoncameron.dev/hit/helenewitte/';
+    fetch(base + 'gesamt', { mode: 'cors' });
+    fetch(base + p, { mode: 'cors' });
+    document.addEventListener('click', function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+      if (!a) return;
+      var h = a.getAttribute('href') || '';
+      if (!/\.(pdf|png|jpe?g|svg)(\?|$)/i.test(h)) return;
+      var n = h.split('/').pop().split('?')[0].replace(/\.(pdf|png|jpe?g|svg)$/i, '');
+      n = n.replace(/[^a-z0-9]+/gi, '-').replace(/^-+|-+$/g, '').toLowerCase();
+      if (!n) return;
+      try { fetch(base + 'dl-' + n, { mode: 'cors', keepalive: true }); } catch (e) {}
+    }, true);
+  } catch (e) {}
+})();
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var els = document.querySelectorAll('[data-reveal]');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function (e) { e.classList.add('sichtbar'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (liste) {
+    liste.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('sichtbar'); io.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
+  els.forEach(function (e) { io.observe(e); });
+});
+</script>
+</body>
+</html>
