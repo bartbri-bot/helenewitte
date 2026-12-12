@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sternenstaub und Salzwasser — Helene Witte</title>
+<meta name="description" content="Sternenstaub und Salzwasser: Gutenachtgeschichte von Helene Witte — von der Raumstation bis zum Leuchtturm, zum Vorlesen und Mitlesen.">
+<link rel="stylesheet" href="../../stil.css">
+<script>document.documentElement.className += ' js';</script>
+</head>
+<body>
+
+<header>
+  <div class="innen kopfreihe">
+    <div>
+      <h1 class="marke">Helene Witte</h1>
+      <p class="unter">Geschichten für die Zukunft — in einer Welt, wo Roboter dazugehören.</p>
+    </div>
+    <img class="roboter" src="../../figur/roboter.png" alt="">
+  </div>
+</header>
+
+<main class="innen seite">
+  <p class="zurueck"><a href="../../">← Alle Bücher</a></p>
+
+  <div class="seitenkopf" data-reveal>
+    <figure class="cover-rahmen">
+      <img class="cover" src="../../cover/sternenstaub-de.jpg" alt="Sternenstaub und Salzwasser — Buchcover">
+    </figure>
+    <div class="text">
+      <h2 class="buchtitel">Sternenstaub und Salzwasser</h2>
+      <p class="band">Bilderbuch · Von der Raumstation bis zum Leuchtturm · eine Gutenachtgeschichte</p>
+      <p>Die Raumstation schläft nie ganz. Sie summt, sie blinkt, sie dreht sich langsam um die Erde.
+         Lumi steht am großen Fenster und will hinaus. Sie zieht den Raumanzug an, Reißverschluss zu,
+         Helm auf. Mucki will auch mit. Der Roboter prüft alles noch einmal: klack, klack. Dann öffnet
+         sich die Schleuse, und es zischt.</p>
+      <p>Die Reise führt vom All hinunter zur Erde, durch das Meer zu Walen, Delfinen und Quallen,
+         an der Küste vorbei und am Ende in den Leuchtturm. Ein ruhiges Bilderbuch zum Vorlesen und
+         Mitlesen, Seite für Seite, mit vierundzwanzig Bildern.</p>
+      <p class="leise">31 Seiten · 24 Bilder · Das Buch erscheint in Kürze als Taschenbuch und als
+         Kindle eBook bei Amazon. Der Film zum Buch ist schon zu sehen, und das Ausmalbild gibt es
+         hier zum Ausdrucken.</p>
+      <div class="knopf-liste">
+        <a class="knopf" href="https://youtu.be/FxQ5oCuW9GI">Den Film zum Buch ansehen</a>
+        <a class="knopf zwei" href="../../sternenstaub/">Malblatt herunterladen (PDF)</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="figur-reihe" data-reveal><figure><img class="figur-katze" src="../../figur/katze.svg" alt="Die Katze aus den Büchern"></figure></div>
+</main>
+
+<footer>
+  <div class="innen">
+    <a href="../../impressum.html">Impressum</a> ·
+    <a href="../../datenschutz.html">Datenschutz</a> ·
+    <span>© 2026 Helene Witte</span>
+  </div>
+</footer>
+<script data-goatcounter="https://bartbri.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script>
+(function () {
+  try {
+    var p = location.pathname.replace(/[^a-z0-9]+/gi, '-').replace(/^-+|-+$/g, '');
+    if (!p) p = 'start';
+    var base = 'https://abacus.jasoncameron.dev/hit/helenewitte/';
+    fetch(base + 'gesamt', { mode: 'cors' });
+    fetch(base + p, { mode: 'cors' });
+    document.addEventListener('click', function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+      if (!a) return;
+      var h = a.getAttribute('href') || '';
+      if (!/\.(pdf|png|jpe?g|svg)(\?|$)/i.test(h)) return;
+      var n = h.split('/').pop().split('?')[0].replace(/\.(pdf|png|jpe?g|svg)$/i, '');
+      n = n.replace(/[^a-z0-9]+/gi, '-').replace(/^-+|-+$/g, '').toLowerCase();
+      if (!n) return;
+      try { fetch(base + 'dl-' + n, { mode: 'cors', keepalive: true }); } catch (e) {}
+    }, true);
+  } catch (e) {}
+})();
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  // Faellt irgendetwas aus, wird das Ausblenden wieder abgeschaltet:
+  // dann ist die Seite einfach ohne Bewegung, aber alles sichtbar.
+  try {
+    var els = document.querySelectorAll('[data-reveal]');
+    if (!('IntersectionObserver' in window) || !els.length) {
+      document.documentElement.classList.remove('js');
+      return;
+    }
+    var io = new IntersectionObserver(function (liste) {
+      liste.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('sichtbar'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
+    els.forEach(function (e) { io.observe(e); });
+  } catch (err) {
+    document.documentElement.classList.remove('js');
+  }
+});
+</script>
+</body>
+</html>

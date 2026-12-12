@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Malblatt — Sternenstaub und Salzwasser · Helene Witte</title>
+<meta name="description" content="Das Ausmalbild aus Sternenstaub und Salzwasser zum Ausdrucken: PDF für A4 und Bild fürs Tablet.">
+<link rel="stylesheet" href="../../stil.css">
+<script>document.documentElement.className += ' js';</script>
+<style>
+  .malbild { width: 100%; max-width: 760px; height: auto; display: block;
+             border: 2px solid var(--linie); border-radius: 12px; margin: 18px 0 6px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="innen kopfreihe">
+    <div>
+      <h1 class="marke">Helene Witte</h1>
+      <p class="unter">Geschichten für die Zukunft — in einer Welt, wo Roboter dazugehören.</p>
+    </div>
+    <img class="roboter" src="../figur/roboter.png" alt="">
+  </div>
+</header>
+
+<main class="innen seite">
+  <p class="zurueck"><a href="../buch/sternenstaub/">← Zum Buch</a></p>
+
+  <section class="ausmalen" data-reveal>
+    <h2>Für dich zum Ausmalen</h2>
+    <p>Das U-Boot, der Leuchtturm, die Katze im Taucheranzug: das Ausmalbild aus
+       „Sternenstaub und Salzwasser“, zum Ausdrucken oder zum Malen am Tablet.</p>
+    <img class="malbild" src="malblatt-sternenstaub.png" alt="Ausmalbild: Unterwasserszene mit U-Boot, Leuchtturm, Taucher und Katze">
+    <div class="knopf-liste">
+      <a class="knopf" href="malblatt-sternenstaub-a4.pdf">Malblatt drucken (PDF, A4 quer)</a>
+      <a class="knopf zwei" href="malblatt-sternenstaub.png">Bild fürs Tablet (PNG)</a>
+    </div>
+    <p class="leise">Das Blatt ist für Kinder zu Hause, im Kindergarten und in der Schule —
+       nicht zum Verkauf. © 2026 Helene Witte · Alle Rechte vorbehalten.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="innen">
+    <a href="../impressum.html">Impressum</a> ·
+    <a href="../datenschutz.html">Datenschutz</a> ·
+    <span>© 2026 Helene Witte</span>
+  </div>
+</footer>
+<script data-goatcounter="https://bartbri.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script>
+(function () {
+  try {
+    var p = location.pathname.replace(/[^a-z0-9]+/gi, '-').replace(/^-+|-+$/g, '');
+    if (!p) p = 'start';
+    var base = 'https://abacus.jasoncameron.dev/hit/helenewitte/';
+    fetch(base + 'gesamt', { mode: 'cors' });
+    fetch(base + p, { mode: 'cors' });
+    document.addEventListener('click', function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+      if (!a) return;
+      var h = a.getAttribute('href') || '';
+      if (!/\.(pdf|png|jpe?g|svg)(\?|$)/i.test(h)) return;
+      var n = h.split('/').pop().split('?')[0].replace(/\.(pdf|png|jpe?g|svg)$/i, '');
+      n = n.replace(/[^a-z0-9]+/gi, '-').replace(/^-+|-+$/g, '').toLowerCase();
+      if (!n) return;
+      try { fetch(base + 'dl-' + n, { mode: 'cors', keepalive: true }); } catch (e) {}
+    }, true);
+  } catch (e) {}
+})();
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  // Faellt irgendetwas aus, wird das Ausblenden wieder abgeschaltet:
+  // dann ist die Seite einfach ohne Bewegung, aber alles sichtbar.
+  try {
+    var els = document.querySelectorAll('[data-reveal]');
+    if (!('IntersectionObserver' in window) || !els.length) {
+      document.documentElement.classList.remove('js');
+      return;
+    }
+    var io = new IntersectionObserver(function (liste) {
+      liste.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('sichtbar'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
+    els.forEach(function (e) { io.observe(e); });
+  } catch (err) {
+    document.documentElement.classList.remove('js');
+  }
+});
+</script>
+</body>
+</html>
